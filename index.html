@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Adana Çarşı Taksi | 7/24 Hızlı Ulaşım</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --gold: #ffcc00;
+            --gold-dark: #e6b800;
+            --orange: #ff9900;
+            --black: #0a0a0a;
+            --dark: #111111;
+            --card: #181818;
+            --border: #2a2a2a;
+            --text: #ffffff;
+            --muted: #888888;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+            background-color: var(--black);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center top, #1a1200 0%, #0a0a0a 60%);
+        }
+
+        /* Animated background grid */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,204,0,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,204,0,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+
+        /* Glow orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+        .orb-1 { width: 400px; height: 400px; background: var(--gold); top: -100px; left: -100px; animation-delay: 0s; }
+        .orb-2 { width: 300px; height: 300px; background: var(--orange); bottom: -80px; right: -80px; animation-delay: 2s; }
+
+        @keyframes pulse {
+            0% { opacity: 0.1; transform: scale(1); }
+            100% { opacity: 0.2; transform: scale(1.1); }
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+        .badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,204,0,0.12);
+            border: 1px solid rgba(255,204,0,0.3);
+            color: var(--gold);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .badge-live .dot {
+            width: 8px; height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: blink 1.2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        /* ===== TAKSİ YAZISI (ANA ODAK) ===== */
+        .taxi-sign {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .taxi-sign-inner {
+            background: linear-gradient(135deg, #ffcc00 0%, #ffaa00 50%, #ff8800 100%);
+            color: #000;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(36px, 8vw, 80px);
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            padding: 18px 40px;
+            border-radius: 12px;
+            box-shadow:
+                0 0 40px rgba(255,204,0,0.5),
+                0 0 80px rgba(255,204,0,0.2),
+                inset 0 2px 0 rgba(255,255,255,0.3),
+                inset 0 -2px 0 rgba(0,0,0,0.2);
+            position: relative;
+            animation: signGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes signGlow {
+            0% { box-shadow: 0 0 30px rgba(255,204,0,0.4), 0 0 60px rgba(255,204,0,0.15); }
+            100% { box-shadow: 0 0 60px rgba(255,204,0,0.7), 0 0 120px rgba(255,204,0,0.3); }
+        }
+
+        .taxi-sign-inner::before {
+            content: '🚕';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        .taxi-subtitle {
+            font-size: clamp(14px, 2.5vw, 18px);
+            color: var(--muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .hero-desc {
+            font-size: clamp(15px, 2vw, 18px);
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== CALL BUTTON ===== */
+        .call-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #ffcc00 0%, #ff9900 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 22px 45px;
+            border-radius: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(20px, 3.5vw, 28px);
+            font-weight: 900;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(255,204,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .call-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .call-btn:hover::before { left: 100%; }
+        .call-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(255,204,0,0.5);
+        }
+
+        .call-btn:active { transform: translateY(-1px); }
+
+        .call-icon { font-size: 1.3em; animation: ring 2s ease-in-out infinite; }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            10% { transform: rotate(-15deg); }
+            20% { transform: rotate(15deg); }
+            30% { transform: rotate(-10deg); }
+            40% { transform: rotate(10deg); }
+            50% { transform: rotate(0deg); }
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease 1s both;
+        }
+
+        .scroll-arrow {
+            width: 24px; height: 24px;
+            border-right: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            transform: rotate(45deg);
+            animation: scrollBounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: rotate(45deg) translateY(0); opacity: 1; }
+            50% { transform: rotate(45deg) translateY(6px); opacity: 0.5; }
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 50px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item { padding: 20px; }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(22px, 4vw, 36px);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-title span { color: var(--gold); }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--orange));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover {
+            border-color: rgba(255,204,0,0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .service-icon { font-size: 40px; margin-bottom: 15px; }
+        .service-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .service-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+        /* ===== MAP / LOCATION SECTION ===== */
+        .location-section {
+            background: var(--dark);
+            padding: 80px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .location-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 640px) {
+            .location-inner { grid-template-columns: 1fr; }
+        }
+
+        .location-map {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* SVG Mini Map */
+        .map-svg { width: 100%; height: 100%; }
+
+        .location-details h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .location-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .location-item-icon { font-size: 24px; flex-shrink: 0; }
+        .location-item-text strong { display: block; font-size: 14px; color: var(--gold); margin-bottom: 4px; }
+        .location-item-text span { font-size: 14px; color: var(--muted); }
+
+        /* ===== INTERACTIVE PRICE CALCULATOR ===== */
+        .calc-section {
+            padding: 80px 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .calc-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .calc-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .calc-subtitle { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 30px; }
+
+        .calc-row { margin-bottom: 25px; }
+        .calc-label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .calc-select, .calc-input {
+            width: 100%;
+            background: #222;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+            appearance: none;
+        }
+
+        .calc-select:focus, .calc-input:focus { border-color: var(--gold); }
+
+        .calc-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--border) 0%);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .calc-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255,204,0,0.5);
+        }
+
+        .slider-value {
+            text-align: right;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-top: 8px;
+        }
+
+        .calc-result {
+            background: linear-gradient(135deg, rgba(255,204,0,0.1), rgba(255,153,0,0.1));
+            border: 1px solid rgba(255,204,0,0.3);
+            border-radius: 14px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .calc-result-label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .calc-result-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+        .calc-result-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+        /* ===== REVIEWS ===== */
+        .reviews-section {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            padding: 80px 20px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .review-card:hover { transform: translateY(-3px); }
+
+        .review-stars { color: var(--gold); font-size: 18px; margin-bottom: 12px; }
+        .review-text { font-size: 14px; color: #ccc; line-height: 1.7; margin-bottom: 15px; font-style: italic; }
+        .review-author { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+        /* ===== CTA FOOTER ===== */
+        .cta-section {
+            padding: 80px 20px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, #1a1200 0%, #0a0a0a 70%);
+            border-top: 1px solid var(--border);
+        }
+
+        .cta-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(24px, 5vw, 48px);
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .cta-title span { color: var(--gold); }
+        .cta-desc { color: var(--muted); font-size: 16px; margin-bottom: 40px; }
+
+        footer {
+            background: #000;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 25px 20px;
+            color: #333;
+            font-size: 13px;
+        }
+
+        footer span { color: var(--gold); }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== FLOATING CALL BUTTON ===== */
+        .float-call {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #000;
+            width: 65px; height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(255,204,0,0.4);
+            transition: all 0.3s ease;
+            animation: floatPulse 2s ease-in-out infinite;
+        }
+
+        .float-call:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(255,204,0,0.6); }
+
+        @keyframes floatPulse {
+            0%, 100% { box-shadow: 0 8px 30px rgba(255,204,0,0.4); }
+            50% { box-shadow: 0 8px 50px rgba(255,204,0,0.7); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .taxi-sign-inner { padding: 14px 24px; letter-spacing: 3px; }
+            .call-btn { padding: 18px 30px; }
+            .calc-card { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating Call Button -->
+<a href="tel:05016300199" class="float-call" title="Hemen Ara">📞</a>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="hero-content">
+        <div class="badge-live">
+            <div class="dot"></div>
+            7/24 Aktif Hizmet
+        </div>
+
+        <div class="taxi-sign">
+            <div class="taxi-sign-inner">ADANA YÜKSELL'ER ÇARŞI 
+            ⭐ TAKSİ ⭐</div>
+        </div>
+
+        <p class="taxi-subtitle">Adana'nın Güvenilir Taksi Hizmeti</p>
+
+        <p class="hero-desc">
+            Adana Çarşı merkezli, konforlu ve hızlı ulaşım için doğru yerdesiniz.
+            Şehir içi ve şehirler arası hizmetimizle yanınızdayız.
+        </p>
+
+        <div style="margin-bottom: 15px; font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--gold); font-size: 22px; letter-spacing: 1px;">MUSTAFA YÜKSEL</div>
+        <a href="tel:05016300199" class="call-btn">
+            <span class="call-icon">📞</span>
+            0501 630 01 99
+        </a>
+    </div>
+
+    <div class="scroll-hint">
+        <span>Keşfet</span>
+        <div class="scroll-arrow"></div>
+    </div>
+</section>
+
+<!-- ===== TAXI IMAGE ===== -->
+<section 
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section fade-in">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number" data-target="4">0</div>
+            <div class="stat-label">Hizmet Bölgesi</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="2">0</div>
+            <div class="stat-label">Yıllık Deneyim</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">7/24</div>
+            <div class="stat-label">Kesintisiz Hizmet</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="98">0</div>
+            <div class="stat-label">% Memnuniyet</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section fade-in">
+    <h2 class="section-title">Hizmet <span>Seçenekleri</span></h2>
+    <p class="section-subtitle">İhtiyacınıza uygun taksi hizmetini seçin</p>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">🏙️</div>
+            <div class="service-name">Şehir İçi Transfer</div>
+            <div class="service-desc">Adana içinde her noktaya hızlı ve güvenli ulaşım. Seyhan, Çarşı, Yüreğir ve tüm ilçeler.</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🛣️</div>
+            <div class="service-name">Şehirler Arası</div>
+            <div class="service-desc">Adana'dan tüm Türkiye'ye konforlu şehirler arası yolculuk hizmeti.</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">✈️</div>
+            <div class="service-name">Havalimanı Transferi</div>
+            <div class="service-desc">Adana Havalimanı'na ve havalimanından şehir merkezine zamanında ulaşım.</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🏥</div>
+            <div class="service-name">Hastane Transferi</div>
+            <div class="service-desc">Acil ve planlı hastane transferlerinde güvenilir ve saygılı hizmet.</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🎓</div>
+            <div class="service-name">Okul Servisi</div>
+            <div class="service-desc">Çocuklarınız için güvenli ve düzenli okul ulaşım hizmeti.</div>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">💼</div>
+            <div class="service-name">Kurumsal Hizmet</div>
+            <div class="service-desc">Şirketler için özel fiyatlı, faturalı düzenli transfer hizmeti.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRICE CALCULATOR ===== -->
+<section class="calc-section fade-in">
+    <div class="calc-card">
+        <div class="calc-title">💰 Tahmini Ücret Hesapla</div>
+        <div class="calc-subtitle">Mesafeye göre yaklaşık ücret hesaplayın</div>
+
+        <div class="calc-row">
+            <label class="calc-label">Hizmet Türü</label>
+            <select class="calc-select" id="serviceType" onchange="calcPrice()">
+                <option value="1">Şehir İçi</option>
+                <option value="1.5">Havalimanı Transferi</option>
+                <option value="2">Şehirler Arası</option>
+            </select>
+        </div>
+
+        <div class="calc-row">
+            <label class="calc-label">Mesafe: <span id="distLabel">5</span> km</label>
+            <input type="range" class="calc-slider" id="distSlider" min="1" max="100" value="5" oninput="updateSlider(this); calcPrice()">
+            <div class="slider-value" id="sliderVal">5 km</div>
+        </div>
+
+        <div class="calc-result">
+            <div class="calc-result-label">Tahmini Ücret</div>
+            <div class="calc-result-price" id="priceResult">₺75</div>
+            <div class="calc-result-note">* Tahmini fiyattır. Trafik ve koşullara göre değişebilir.</div>
+        </div>
+
+        <a href="tel:05016300199" class="call-btn" style="width:100%; margin-top:20px; justify-content:center; font-size:18px; padding:18px;">
+            <span>📞</span> Hemen Rezervasyon Yap
+        </a>
+    </div>
+</section>
+
+<!-- ===== LOCATION ===== -->
+<section class="location-section fade-in">
+    <div style="max-width:1100px; margin:0 auto;">
+        <h2 class="section-title" style="margin-bottom:10px;">Hizmet <span>Bölgelerimiz</span></h2>
+        <p class="section-subtitle">Adana'nın dört bir yanında yanınızdayız</p>
+
+        <div class="location-inner">
+            <div class="location-map">
+                <!-- Stylized Map SVG -->
+                <svg viewBox="0 0 300 300" class="map-svg" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="300" fill="#111"/>
+                    <!-- Grid lines -->
+                    <g stroke="#1e1e1e" stroke-width="1">
+                        <line x1="0" y1="60" x2="300" y2="60"/>
+                        <line x1="0" y1="120" x2="300" y2="120"/>
+                        <line x1="0" y1="180" x2="300" y2="180"/>
+                        <line x1="0" y1="240" x2="300" y2="240"/>
+                        <line x1="60" y1="0" x2="60" y2="300"/>
+                        <line x1="120" y1="0" x2="120" y2="300"/>
+                        <line x1="180" y1="0" x2="180" y2="300"/>
+                        <line x1="240" y1="0" x2="240" y2="300"/>
+                    </g>
+                    <!-- Roads -->
+                    <g stroke="#2a2a2a" stroke-width="8" fill="none" stroke-linecap="round">
+                        <path d="M0,150 Q75,130 150,150 Q225,170 300,150"/>
+                        <path d="M150,0 Q130,75 150,150 Q170,225 150,300"/>
+                        <path d="M0,220 Q100,200 200,220 Q250,230 300,210"/>
+                        <path d="M80,0 Q90,100 80,200"/>
+                        <path d="M220,50 Q210,150 220,250"/>
+                    </g>
+                    <!-- Seyhan River -->
+                    <path d="M100,0 Q110,80 105,150 Q100,220 110,300" stroke="#1a3a5c" stroke-width="12" fill="none" opacity="0.6"/>
+                    <!-- Service zones -->
+                    <circle cx="150" cy="150" r="80" fill="rgba(255,204,0,0.05)" stroke="rgba(255,204,0,0.2)" stroke-width="1" stroke-dasharray="5,5"/>
+                    <circle cx="150" cy="150" r="50" fill="rgba(255,204,0,0.08)" stroke="rgba(255,204,0,0.3)" stroke-width="1"/>
+                    <!-- Location pins -->
+                    <g>
+                        <!-- Çarşı (center) -->
+                        <circle cx="150" cy="150" r="10" fill="#ffcc00"/>
+                        <circle cx="150" cy="150" r="5" fill="#000"/>
+                        <text x="163" y="148" fill="#ffcc00" font-size="10" font-weight="bold">ÇARŞI</text>
+                        <!-- Seyhan -->
+                        <circle cx="120" cy="120" r="6" fill="#ff9900" opacity="0.8"/>
+                        <text x="130" y="118" fill="#aaa" font-size="9">Seyhan</text>
+                        <!-- Yüreğir -->
+                        <circle cx="200" cy="170" r="6" fill="#ff9900" opacity="0.8"/>
+                        <text x="210" y="168" fill="#aaa" font-size="9">Yüreğir</text>
+                        <!-- Havalimanı -->
+                        <circle cx="90" cy="200" r="6" fill="#ff9900" opacity="0.8"/>
+                        <text x="100" y="198" fill="#aaa" font-size="9">Havalimanı</text>
+                    </g>
+                    <!-- Pulse animation on center -->
+                    <circle cx="150" cy="150" r="15" fill="none" stroke="#ffcc00" stroke-width="2" opacity="0.6">
+                        <animate attributeName="r" values="10;25;10" dur="2s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+            </div>
+
+            <div class="location-details">
+                <h3>📍 Hizmet Bölgeleri</h3>
+
+                <div class="location-item">
+                    <div class="location-item-icon">🏛️</div>
+                    <div class="location-item-text">
+                        <strong>Adana Çarşı (Merkez)</strong>
+                        <span>Ana hizmet noktamız — 7/24 aktif</span>
+                    </div>
+                </div>
+
+                <div class="location-item">
+                    <div class="location-item-icon">🌊</div>
+                    <div class="location-item-text">
+                        <strong>Seyhan</strong>
+                        <span>Tüm mahalleler kapsama dahil</span>
+                    </div>
+                </div>
+
+                <div class="location-item">
+                    <div class="location-item-icon">🏘️</div>
+                    <div class="location-item-text">
+                        <strong>Yüreğir</strong>
+                        <span>Hızlı ve güvenli ulaşım</span>
+                    </div>
+                </div>
+
+                <div class="location-item">
+                    <div class="location-item-icon">✈️</div>
+                    <div class="location-item-text">
+                        <strong>Adana Havalimanı</strong>
+                        <span>Uçuş saatine göre planlı transfer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="reviews-section fade-in">
+    <div style="max-width:1100px; margin:0 auto;">
+        <h2 class="section-title" style="margin-bottom:10px;">Yolcu <span>Yorumları</span></h2>
+        <p class="section-subtitle">Müşterilerimiz ne diyor?</p>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">"Gece yarısı aradım, 10 dakika içinde kapımdaydı. Çok temiz araç ve güler yüzlü sürücü. Kesinlikle tavsiye ederim!"</div>
+                <div class="review-author">— Mehmet A., Seyhan</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">"Havalimanı transferi için kullandım. Uçuş saatimi önceden bildirdim, tam zamanında geldi. Çok memnun kaldım."</div>
+                <div class="review-author">— Fatma K., Yüreğir</div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">"Şehirler arası Adana-Mersin yolculuğu yaptık. Hem fiyat hem konfor açısından mükemmeldi. Tekrar kullanacağım."</div>
+                <div class="review-author">— Ali R., Çarşı</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section fade-in">
+    <h2 class="cta-title">Hemen Arayın,<br><span>Yerinize Gelelim!</span></h2>
+    <p class="cta-desc">7/24 hizmetinizdeyiz. Tek bir aramayla yanınızdayız.</p>
+    <div style="margin-bottom: 15px; font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--gold); font-size: 24px;">MUSTAFA YÜKSEL</div>
+    <a href="tel:05016300199" class="call-btn" style="font-size:clamp(22px,4vw,32px);">
+        <span class="call-icon">📞</span>
+        0501 630 01 99
+    </a>
+</section>
+
+<footer>
+    &copy; 2026 <span>Adana Çarşı Taksi</span> — VIP Taksi Hizmeti. Tüm cihazlarla uyumludur.
+</footer>
+
+<script>
+    // ===== COUNTER ANIMATION =====
+    function animateCounters() {
+        document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 1500;
+            const step = target / (duration / 16);
+            let current = 0;
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = Math.floor(current).toLocaleString('tr-TR');
+                if (el.getAttribute('data-target') === '98') el.textContent = Math.floor(current) + '%';
+            }, 16);
+        });
+    }
+
+    // ===== SCROLL FADE IN =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                if (entry.target.classList.contains('stats-section')) {
+                    animateCounters();
+                }
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ===== PRICE CALCULATOR =====
+    function updateSlider(slider) {
+        const val = slider.value;
+        const max = slider.max;
+        const pct = (val / max) * 100;
+        slider.style.background = `linear-gradient(90deg, #ffcc00 ${pct}%, #2a2a2a ${pct}%)`;
+        document.getElementById('distLabel').textContent = val;
+        document.getElementById('sliderVal').textContent = val + ' km';
+    }
+
+    function calcPrice() {
+        const dist = parseInt(document.getElementById('distSlider').value);
+        const multiplier = parseFloat(document.getElementById('serviceType').value);
+        const baseRate = 50; // ₺ per km
+        const openingFee = 0; // ₺
+        const price = Math.round((openingFee + dist * baseRate) * multiplier);
+        document.getElementById('priceResult').textContent = '₺' + price.toLocaleString('tr-TR');
+    }
+
+    // Initialize slider
+    const slider = document.getElementById('distSlider');
+    updateSlider(slider);
+    calcPrice();
+</script>
+
+</body>
+</html>
